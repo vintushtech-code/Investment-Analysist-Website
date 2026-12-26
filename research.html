@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Equity Research Desk — Kaveri Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div id="site-strip"></div>
+    <div id="site-header"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="breadcrumb">HOME / EQUITY RESEARCH DESK</div>
+          <h1 class="page-title">Institutional-grade coverage across tactical swings &amp; long-term compounders.</h1>
+          <p class="page-lead">
+            Every recommendation undergoes a 4-stage forensic screen before publication. Below is our active &amp; archived research ledger, filtering methodology, and a sample investment memo structure.
+          </p>
+        </div>
+      </section>
+
+      <!-- Filterable Research Ledger -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Research Ledger</div>
+            <h2 class="section-title">Active &amp; Archived Coverage</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter research calls">
+            <button type="button" class="filter-pill" data-filter="All" aria-pressed="true">All Coverage</button>
+            <button type="button" class="filter-pill" data-filter="Swing Setup" aria-pressed="false">Swing Setup</button>
+            <button type="button" class="filter-pill" data-filter="Value Compounder" aria-pressed="false">Value Compounder</button>
+            <button type="button" class="filter-pill" data-filter="Special Situation" aria-pressed="false">Special Situation</button>
+          </div>
+
+          <div class="grid-2" id="research-cards"></div>
+        </div>
+      </section>
+
+      <!-- 4-Stage Screening Funnel -->
+      <section class="section section-muted">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Methodology</div>
+            <h2 class="section-title">How a Stock Enters Our Coverage</h2>
+            <p class="section-desc">
+              Out of 1,500+ liquid NSE equities, fewer than 3% pass our combined balance-sheet integrity, capital-efficiency, and price-structure filters.
+            </p>
+          </div>
+
+          <div class="grid-4">
+            <article class="card">
+              <div class="section-kicker">Stage 01</div>
+              <h3 class="card-title">Forensic Hygiene</h3>
+              <p class="card-copy">Eliminate companies with chronic CFO/EBITDA divergence, frequent equity dilution, high promoter pledge, or unexplained related-party loans.</p>
+            </article>
+            <article class="card">
+              <div class="section-kicker">Stage 02</div>
+              <h3 class="card-title">Capital Efficiency</h3>
+              <p class="card-copy">Filter for sustained ROCE &gt; 16%, pricing power, and reinvestment runway where incremental capex earns above cost of capital.</p>
+            </article>
+            <article class="card">
+              <div class="section-kicker">Stage 03</div>
+              <h3 class="card-title">Valuation Margin</h3>
+              <p class="card-copy">Map historical EV/EBITDA and P/FCF bands alongside reverse-DCF expectations so we never overpay for consensus narratives.</p>
+            </article>
+            <article class="card">
+              <div class="section-kicker">Stage 04</div>
+              <h3 class="card-title">Risk &amp; Invalidation</h3>
+              <p class="card-copy">Define exact entry zone, maximum portfolio weight, and thesis invalidation price before publishing to subscribers.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sample Investment Memo Breakdown -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Sample Memo Structure</div>
+            <h2 class="section-title">What Subscribers Receive in Every Initiation Report</h2>
+          </div>
+
+          <div class="kv-grid">
+            <div class="kv-row">
+              <div class="kv-key">01 · Executive Thesis</div>
+              <div class="kv-val">Clear 3-paragraph summary of what the market is mispricing, key earnings drivers over the next 4–8 quarters, and expected re-rating catalysts.</div>
+            </div>
+            <div class="kv-row">
+              <div class="kv-key">02 · Unit Economics</div>
+              <div class="kv-val">Revenue mix breakdown, capacity utilization, gross/operating margin bridge, and working-capital cycle comparison against listed peers.</div>
+            </div>
+            <div class="kv-row">
+              <div class="kv-key">03 · Forensic Audit</div>
+              <div class="kv-val">5-year CFO-to-PAT conversion ratio, contingent liabilities check, auditor remarks, and managerial remuneration vs. net profit growth.</div>
+            </div>
+            <div class="kv-row">
+              <div class="kv-key">04 · Bear Case &amp; Exit</div>
+              <div class="kv-val">Explicit disconfirming evidence: raw-material shocks, customer concentration, or technical breakdown levels that trigger an immediate exit alert.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script type="module">
+      import { initLayout } from "./scripts/layout.js";
+      import { SITE_CONFIG } from "./config/site.js";
+
+      initLayout("research");
+
+      const render = (filter = "All") => {
+        const list = filter === "All"
+          ? SITE_CONFIG.researchCalls
+          : SITE_CONFIG.researchCalls.filter((c) => c.category === filter);
+
+        document.getElementById("research-cards").innerHTML = list
+          .map(
+            (c) => `
+            <article class="card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem">
+                <div>
+                  <div class="tabular" style="font-size:1.05rem; font-weight:600">${c.symbol} <span style="font-weight:400; color:var(--text-muted); font-size:0.78rem">&middot; ${c.category}</span></div>
+                  <div style="font-size:0.84rem; color:var(--text-secondary)">${c.company} &middot; ${c.sector}</div>
+                </div>
+                <span class="badge-action ${c.action.includes("HOLD") ? "is-hold" : ""}">${c.action}</span>
+              </div>
+              <div class="research-metrics">
+                <div><div class="metric-label">Entry Zone</div><div class="metric-val">${c.entryZone}</div></div>
+                <div><div class="metric-label">Target</div><div class="metric-val">${c.target}</div></div>
+                <div><div class="metric-label">Stop-Loss</div><div class="metric-val">${c.stopLoss}</div></div>
+                <div><div class="metric-label">Risk : Reward</div><div class="metric-val">${c.riskReward}</div></div>
+              </div>
+              <p class="card-copy" style="margin-bottom:0.85rem">${c.thesis}</p>
+              <div class="tabular" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; font-size:0.74rem; color:var(--text-muted)">
+                <span>Ref: ${c.id} (${c.date})</span>
+                <span>Horizon: ${c.horizon}</span>
+                <span>Status: ${c.status}</span>
+              </div>
+            </article>`
+          )
+          .join("");
+      };
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-filter]").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b === btn))
+          );
+          render(btn.getAttribute("data-filter"));
+        });
+      });
+
+      render("All");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaveri Academy — Structured Market Education</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div id="site-strip"></div>
+    <div id="site-header"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="breadcrumb">HOME / KAVERI ACADEMY</div>
+              <h1 class="page-title">Learn to evaluate businesses &amp; manage risk like an institutional analyst.</h1>
+              <p class="page-lead">
+                Live, practitioner-led cohorts focused on financial statement forensics, sector cycle analysis, technical market structure, and position sizing. Strictly educational—no live stock tips during classes.
+              </p>
+            </div>
+            <div class="editorial-frame">
+              <img src="./assets/images/academy-editorial.jpg" alt="Hardcover financial ledgers and research tools" />
+              <div class="editorial-caption">COHORT CURRICULUM &middot; LIVE CASE STUDIES &amp; RECORDED ARCHIVES</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curriculum Tracks -->
+      <section class="section section-muted">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Structured Programs</div>
+            <h2 class="section-title">2027 Cohort Tracks &amp; Syllabus</h2>
+            <p class="section-desc">
+              Each track includes live weekend sessions, downloadable Excel screening models, and real Indian corporate case studies.
+            </p>
+          </div>
+          <div class="grid-3" id="academy-tracks"></div>
+        </div>
+      </section>
+
+      <!-- Case Studies Covered -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Inside the Classroom</div>
+            <h2 class="section-title">Real Case Studies You Will Dissect</h2>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <div class="section-kicker">Forensic Case</div>
+              <h3 class="card-title">Spotting Working-Capital Deterioration Early</h3>
+              <p class="card-copy">How rising receivable days and capitalized R&amp;D masked slowing core cash flows two years before a 60% stock drawdown.</p>
+            </article>
+            <article class="card">
+              <div class="section-kicker">Capex Cycle Case</div>
+              <h3 class="card-title">Operating Leverage Inflection Points</h3>
+              <p class="card-copy">Analyzing gross-block additions, depreciation schedules, and order-book conversion in Indian capital goods leaders.</p>
+            </article>
+            <article class="card">
+              <div class="section-kicker">Risk Case</div>
+              <h3 class="card-title">Surviving Sector Rotations Without Panic</h3>
+              <p class="card-copy">Building a rules-based trailing stop and portfolio heat limit so no single sector reversal impairs total capital.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Academy FAQs -->
+      <section class="section section-muted">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Frequently Asked</div>
+            <h2 class="section-title">Academy &amp; Mentorship Questions</h2>
+          </div>
+          <div style="display:grid; gap:0.85rem; max-width:820px">
+            <details class="faq-item" open>
+              <summary>Are stock tips or live buy/sell calls provided inside Academy classes? <span>+</span></summary>
+              <p>No. In strict compliance with SEBI guidelines, Kaveri Academy is purely educational. We study historical and structural case studies to teach repeatable analysis frameworks.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Do I need a finance degree or prior accounting background? <span>+</span></summary>
+              <p>No prior finance degree is required. Track 01 starts from first principles—teaching you how the P&amp;L, Balance Sheet, and Cash Flow Statement connect in plain English.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What happens if I miss a live weekend session? <span>+</span></summary>
+              <p>All sessions are recorded in HD and uploaded within 4 hours along with annotated spreadsheets and slide decks, with 24-month archive access.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script type="module">
+      import { initLayout } from "./scripts/layout.js";
+      import { SITE_CONFIG } from "./config/site.js";
+
+      initLayout("academy");
+
+      document.getElementById("academy-tracks").innerHTML = SITE_CONFIG.academyCourses
+        .map(
+          (c) => `
+          <article class="card ${c.featured ? "card-featured" : ""}">
+            <div class="section-kicker">${c.code}</div>
+            <h3 class="card-title">${c.title}</h3>
+            <p class="card-copy" style="font-size:0.82rem; margin-bottom:0.5rem">For: ${c.audience}</p>
+            <div class="price-tag">${c.price}</div>
+            <div class="price-period">${c.duration}</div>
+            <ul class="feature-list" style="margin-bottom:1.35rem">
+              ${c.modules.map((m) => `<li>${m}</li>`).join("")}
+            </ul>
+            <a href="./contact.html?interest=${encodeURIComponent(c.title)}" class="btn ${c.featured ? "btn-primary" : "btn-secondary"} btn-sm" style="width:100%">
+              Request Cohort Syllabus &rarr;
+            </a>
+          </article>`
+        )
+        .join("");
+    </script>
+  </body>
+</html>

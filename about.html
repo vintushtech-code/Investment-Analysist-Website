@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About, Process &amp; Fees — Kaveri Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div id="site-strip"></div>
+    <div id="site-header"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="breadcrumb">HOME / ABOUT &amp; PROCESS</div>
+              <h1 class="page-title">Independent by design. Accountable in writing.</h1>
+              <p class="page-lead">
+                Founded in Chennai by Raghavendra Rao, Kaveri Research operates on a strict fee-only model—eliminating the hidden conflicts of brokerage-led or promoter-sponsored equity research.
+              </p>
+            </div>
+            <div class="editorial-frame">
+              <img src="./assets/images/desk-editorial.jpg" alt="Kaveri Research primary analysis desk" />
+              <div class="editorial-caption">PRINCIPAL ANALYST DESK &middot; MYLAPORE, CHENNAI</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6-Step Onboarding Process -->
+      <section class="section section-muted">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Fixed Onboarding Sequence</div>
+            <h2 class="section-title">From Enquiry to Written Research</h2>
+            <p class="section-desc">No research recommendations are shared prior to mandatory KRA KYC verification and digital consent to MITC.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card"><div class="section-kicker">Step 01</div><h3 class="card-title">Enquiry &amp; Scope</h3><p class="card-copy">Review our coverage style, fee schedule, and explicit boundaries. No unsolicited stock tips or free trials.</p></article>
+            <article class="card"><div class="section-kicker">Step 02</div><h3 class="card-title">KRA KYC &amp; MITC</h3><p class="card-copy">Complete SEBI-mandated KYC verification and record consent to our Most Important Terms &amp; Conditions.</p></article>
+            <article class="card"><div class="section-kicker">Step 03</div><h3 class="card-title">Horizon Alignment</h3><p class="card-copy">Select the desk (Swing Pulse, Compounder Desk, or All-Access) aligned with your capital horizon.</p></article>
+            <article class="card"><div class="section-kicker">Step 04</div><h3 class="card-title">Written Memos</h3><p class="card-copy">Receive timestamped research reports with entry zones, targets, stop-losses, and forensic rationale.</p></article>
+            <article class="card"><div class="section-kicker">Step 05</div><h3 class="card-title">Self-Execution</h3><p class="card-copy">You execute orders directly in your own demat/brokerage account. We never touch client funds or logins.</p></article>
+            <article class="card"><div class="section-kicker">Step 06</div><h3 class="card-title">Review &amp; Audit</h3><p class="card-copy">Quarterly earnings updates, exit alerts, and full archived audit trails maintained for regulatory inspection.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fee-Only Pricing -->
+      <section class="section" id="pricing">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Transparent Fee Schedule</div>
+            <h2 class="section-title">Research Subscriptions</h2>
+            <p class="section-desc">Flat annual/semi-annual fees. No profit-sharing, no percentage-of-AUM charges, and no assured return claims.</p>
+          </div>
+          <div class="grid-3" id="about-pricing-grid"></div>
+        </div>
+      </section>
+
+      <!-- What is Out of Scope -->
+      <section class="section section-muted">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Clear Boundaries</div>
+            <h2 class="section-title">What We Strictly Do Not Do</h2>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <h3 class="card-title">No Fund Management or Execution</h3>
+              <p class="card-copy">We are a SEBI-registered Research Analyst, not a Portfolio Manager (PMS) or broker. We never accept client capital, demat credentials, or power of attorney.</p>
+            </article>
+            <article class="card">
+              <h3 class="card-title">No Guaranteed Returns or Free Trials</h3>
+              <p class="card-copy">Equities carry market risk. In compliance with SEBI Master Circular rules, we never offer free trials, part-payment schemes, or profit-sharing arrangements.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script type="module">
+      import { initLayout } from "./scripts/layout.js";
+      import { SITE_CONFIG } from "./config/site.js";
+      initLayout("about");
+
+      document.getElementById("about-pricing-grid").innerHTML = SITE_CONFIG.pricingPlans
+        .map(
+          (p) => `
+          <article class="card ${p.featured ? "card-featured" : ""}">
+            <h3 class="card-title" style="font-size:1.2rem">${p.name}</h3>
+            <p class="card-copy">${p.subtitle}</p>
+            <div class="price-tag">${p.price}</div>
+            <div class="price-period">${p.period}</div>
+            <ul class="feature-list" style="margin-bottom:1.35rem">
+              ${p.features.map((f) => `<li>${f}</li>`).join("")}
+            </ul>
+            <a href="./contact.html?interest=${encodeURIComponent(p.name)}" class="btn ${p.featured ? "btn-primary" : "btn-secondary"}" style="width:100%">
+              Start ${p.name} Enquiry &rarr;
+            </a>
+          </article>`
+        )
+        .join("");
+    </script>
+  </body>
+</html>

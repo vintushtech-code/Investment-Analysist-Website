@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytical &amp; Risk Suite — Kaveri Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div id="site-strip"></div>
+    <div id="site-header"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="breadcrumb">HOME / ANALYTICAL SUITE</div>
+          <h1 class="page-title">Quantify compounding, position sizing, and drawdown math before deploying capital.</h1>
+          <p class="page-lead">
+            Institutional capital preservation starts with arithmetic. Use these three interactive tools to model long-term wealth, cap per-trade risk, and understand asymmetric loss recovery.
+          </p>
+        </div>
+      </section>
+
+      <!-- 1. Wealth & CAGR Modeler -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Tool 01</div>
+            <h2 class="section-title">Wealth &amp; CAGR Modeler</h2>
+          </div>
+
+          <div class="grid-2" style="align-items:start">
+            <div class="card" style="display:grid; gap:1rem">
+              <div class="input-group">
+                <label for="cagr-principal"><span>Initial Lump Sum (₹)</span><span id="cagr-principal-label" class="tabular"></span></label>
+                <input type="range" id="cagr-principal" min="50000" max="5000000" step="25000" value="500000" />
+              </div>
+              <div class="input-group">
+                <label for="cagr-sip"><span>Monthly Addition (₹)</span><span id="cagr-sip-label" class="tabular"></span></label>
+                <input type="range" id="cagr-sip" min="0" max="200000" step="2500" value="25000" />
+              </div>
+              <div class="input-group">
+                <label for="cagr-rate"><span>Expected Annual Return (%)</span><span id="cagr-rate-label" class="tabular"></span></label>
+                <input type="range" id="cagr-rate" min="6" max="26" step="0.5" value="14" />
+              </div>
+              <div class="input-group">
+                <label for="cagr-years"><span>Horizon (Years)</span><span id="cagr-years-label" class="tabular"></span></label>
+                <input type="range" id="cagr-years" min="1" max="30" step="1" value="12" />
+              </div>
+            </div>
+
+            <div class="card card-featured">
+              <div class="section-kicker">Projected Corpus (Illustrative)</div>
+              <div class="calc-big" id="cagr-total-val"></div>
+              <div class="calc-bar" aria-hidden="true">
+                <div class="calc-bar-invested" id="cagr-bar-invested"></div>
+                <div class="calc-bar-gain" id="cagr-bar-gain"></div>
+              </div>
+              <div class="calc-row"><span>Total Capital Invested</span><strong class="tabular" id="cagr-invested-val"></strong></div>
+              <div class="calc-row"><span>Estimated Compounded Gain</span><strong class="tabular" id="cagr-gain-val"></strong></div>
+              <div class="calc-row" style="border-bottom:0"><span>Wealth Multiple</span><strong class="tabular" id="cagr-multiple-val"></strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Position Sizing & Risk-Reward -->
+      <section class="section section-muted">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Tool 02</div>
+            <h2 class="section-title">Position Sizing &amp; Risk-Reward Calculator</h2>
+            <p class="section-desc">Never size a position by gut feel. Fix your maximum portfolio risk (typically 1%–2% per idea) and let the stop-loss distance determine share quantity.</p>
+          </div>
+
+          <div class="grid-2" style="align-items:start">
+            <div class="card" style="display:grid; gap:0.9rem">
+              <div class="input-group">
+                <label for="sz-capital"><span>Total Equity Capital (₹)</span></label>
+                <input type="number" class="input-control" id="sz-capital" value="1500000" min="10000" step="10000" />
+              </div>
+              <div class="input-group">
+                <label for="sz-risk"><span>Max Risk Per Idea (%)</span></label>
+                <input type="number" class="input-control" id="sz-risk" value="1.25" min="0.25" max="10" step="0.25" />
+              </div>
+              <div class="input-group">
+                <label for="sz-entry"><span>Entry Price (₹)</span></label>
+                <input type="number" class="input-control" id="sz-entry" value="1250" min="1" step="1" />
+              </div>
+              <div class="input-group">
+                <label for="sz-sl"><span>Hard Stop-Loss Price (₹)</span></label>
+                <input type="number" class="input-control" id="sz-sl" value="1165" min="1" step="1" />
+              </div>
+              <div class="input-group">
+                <label for="sz-target"><span>Target Price (₹)</span></label>
+                <input type="number" class="input-control" id="sz-target" value="1490" min="1" step="1" />
+              </div>
+            </div>
+
+            <div class="card card-featured">
+              <div class="section-kicker">Calculated Position</div>
+              <div class="calc-big" id="sz-qty-val"></div>
+              <div class="calc-row"><span>Capital Deployed</span><strong class="tabular" id="sz-deployed-val"></strong></div>
+              <div class="calc-row"><span>Exact Ruin Risk at Stop-Loss</span><strong class="tabular" id="sz-risk-amt-val"></strong></div>
+              <div class="calc-row"><span>Potential Gain at Target</span><strong class="tabular" id="sz-reward-amt-val"></strong></div>
+              <div class="calc-row" style="border-bottom:0"><span>Risk : Reward Ratio</span><strong class="tabular" id="sz-rr-val"></strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Asymmetric Drawdown Recovery Table -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Tool 03 · Capital Preservation</div>
+            <h2 class="section-title">Why Stop-Losses Matter: Drawdown Recovery Math</h2>
+            <p class="section-desc">Losses hurt asymmetrically. A 50% drawdown requires a 100% return just to break even.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table responsive-stack">
+              <thead>
+                <tr>
+                  <th>Portfolio Drawdown</th>
+                  <th>Remaining Capital (on ₹10,00,000)</th>
+                  <th>Gain Required to Break Even</th>
+                  <th>Difficulty Rating</th>
+                </tr>
+              </thead>
+              <tbody id="drawdown-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script type="module">
+      import { initLayout } from "./scripts/layout.js";
+      initLayout("calculators");
+
+      const formatINR = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+
+      const pIn = document.getElementById("cagr-principal");
+      const sIn = document.getElementById("cagr-sip");
+      const rIn = document.getElementById("cagr-rate");
+      const yIn = document.getElementById("cagr-years");
+
+      const calcCagr = () => {
+        const P = +pIn.value, PMT = +sIn.value, rate = +rIn.value / 100, yrs = +yIn.value;
+        const m = yrs * 12, mr = rate / 12;
+        document.getElementById("cagr-principal-label").textContent = formatINR(P);
+        document.getElementById("cagr-sip-label").textContent = formatINR(PMT);
+        document.getElementById("cagr-rate-label").textContent = `${rIn.value}%`;
+        document.getElementById("cagr-years-label").textContent = `${yrs} Years`;
+
+        const total = P * Math.pow(1 + mr, m) + (mr > 0 ? PMT * ((Math.pow(1 + mr, m) - 1) / mr) * (1 + mr) : PMT * m);
+        const invested = P + PMT * m;
+        const gain = Math.max(0, total - invested);
+        const invPct = Math.min(100, Math.round((invested / total) * 100));
+
+        document.getElementById("cagr-total-val").textContent = formatINR(total);
+        document.getElementById("cagr-invested-val").textContent = formatINR(invested);
+        document.getElementById("cagr-gain-val").textContent = formatINR(gain);
+        document.getElementById("cagr-multiple-val").textContent = `${(total / invested).toFixed(2)}x`;
+        document.getElementById("cagr-bar-invested").style.width = `${invPct}%`;
+        document.getElementById("cagr-bar-gain").style.width = `${100 - invPct}%`;
+      };
+      [pIn, sIn, rIn, yIn].forEach((el) => el.addEventListener("input", calcCagr));
+      calcCagr();
+
+      const szEls = ["sz-capital", "sz-risk", "sz-entry", "sz-sl", "sz-target"].map((id) => document.getElementById(id));
+      const calcSizing = () => {
+        const [cap, rPct, entry, sl, target] = szEls.map((e) => +e.value);
+        const rps = Math.max(0.5, Math.abs(entry - sl));
+        const qty = Math.floor(((cap * rPct) / 100) / rps);
+        const dep = qty * entry;
+        const depPct = cap > 0 ? ((dep / cap) * 100).toFixed(1) : "0.0";
+        const rr = ((target - entry) / rps).toFixed(2);
+        document.getElementById("sz-qty-val").textContent = `${qty.toLocaleString("en-IN")} Shares`;
+        document.getElementById("sz-deployed-val").textContent = `${formatINR(dep)} (${depPct}%)`;
+        document.getElementById("sz-risk-amt-val").textContent = formatINR(qty * rps);
+        document.getElementById("sz-reward-amt-val").textContent = formatINR(qty * (target - entry));
+        document.getElementById("sz-rr-val").textContent = `1 : ${rr}`;
+      };
+      szEls.forEach((el) => el.addEventListener("input", calcSizing));
+      calcSizing();
+
+      const drawdowns = [
+        [10, "Manageable"],
+        [20, "Moderate"],
+        [30, "Elevated"],
+        [40, "Severe"],
+        [50, "Critical"],
+        [60, "Impairing"],
+        [75, "Catastrophic"],
+      ];
+      document.getElementById("drawdown-table-body").innerHTML = drawdowns
+        .map(([dd, rating]) => {
+          const rem = 1000000 * (1 - dd / 100);
+          const req = ((1 / (1 - dd / 100) - 1) * 100).toFixed(1);
+          return `
+            <tr>
+              <td data-label="Drawdown" class="tabular">-${dd}%</td>
+              <td data-label="Remaining Capital" class="tabular">${formatINR(rem)}</td>
+              <td data-label="Gain to Break Even" class="tabular">+${req}%</td>
+              <td data-label="Severity">${rating}</td>
+            </tr>`;
+        })
+        .join("");
+    </script>
+  </body>
+</html>

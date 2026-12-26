@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEBI Compliance &amp; Disclosures — Kaveri Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div id="site-strip"></div>
+    <div id="site-header"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="breadcrumb">HOME / COMPLIANCE &amp; DISCLOSURES</div>
+          <h1 class="page-title">Regulatory Particulars, Investor Charter &amp; Complaint Logs.</h1>
+          <p class="page-lead">
+            Published in accordance with SEBI (Research Analysts) Regulations, 2014 and the SEBI Master Circular for Research Analysts.
+          </p>
+        </div>
+      </section>
+
+      <!-- Registration Particulars -->
+      <section class="section" id="particulars">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Section 01</div>
+            <h2 class="section-title">Registration &amp; Regulatory Particulars</h2>
+          </div>
+          <div class="kv-grid" id="comp-reg-kv"></div>
+        </div>
+      </section>
+
+      <!-- Monthly & Annual Complaints Tables -->
+      <section class="section section-muted" id="complaints">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Section 02</div>
+            <h2 class="section-title">Investor Complaints Disclosure</h2>
+            <p class="section-desc">Updated monthly by the 7th of every succeeding month for complete transparency.</p>
+          </div>
+
+          <h3 style="margin:0 0 0.75rem; font-size:1.05rem">Monthly Data — November 2026</h3>
+          <div class="table-wrap" style="margin-bottom:2rem">
+            <table class="data-table responsive-stack">
+              <thead>
+                <tr>
+                  <th>Received From</th>
+                  <th>Pending at End of Last Month</th>
+                  <th>Received</th>
+                  <th>Resolved</th>
+                  <th>Total Pending</th>
+                  <th>Pending &gt; 3 Months</th>
+                  <th>Avg Resolution (Days)</th>
+                </tr>
+              </thead>
+              <tbody id="comp-monthly-body"></tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:0 0 0.75rem; font-size:1.05rem">Annual Trend (Financial Years)</h3>
+          <div class="table-wrap">
+            <table class="data-table responsive-stack">
+              <thead>
+                <tr>
+                  <th>Financial Year</th>
+                  <th>Carried Forward</th>
+                  <th>Received</th>
+                  <th>Resolved</th>
+                  <th>Pending at Year End</th>
+                </tr>
+              </thead>
+              <tbody id="comp-annual-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MITC & Investor Charter -->
+      <section class="section" id="mitc">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Section 03</div>
+            <h2 class="section-title">Most Important Terms &amp; Conditions (MITC) &amp; Investor Charter</h2>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <h3 class="card-title">MITC Summary for Subscribers</h3>
+              <ul class="feature-list">
+                <li>Research Analyst cannot execute trades on behalf of clients or hold client funds/securities.</li>
+                <li>All subscription fees are payable strictly through traceable banking channels (UPI/NEFT/RTGS/Card).</li>
+                <li>No assured, fixed, or guaranteed returns are offered on any equity recommendation.</li>
+                <li>Mandatory KRA KYC and written/digital MITC consent are required before service activation.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3 class="card-title">Grievance Escalation Matrix</h3>
+              <ul class="feature-list" id="grievance-list"></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script type="module">
+      import { initLayout } from "./scripts/layout.js";
+      import { SITE_CONFIG } from "./config/site.js";
+      initLayout("compliance");
+
+      const { regulatory, contact, monthlyComplaintsTable, annualComplaintsTable } = SITE_CONFIG;
+
+      const regRows = [
+        ["Name as Registered with SEBI", regulatory.registeredName],
+        ["Trade Names", regulatory.tradeNames],
+        ["Type of Registration", regulatory.entityType],
+        ["SEBI Registration Number", regulatory.sebiRegNo],
+        ["BSE Enlistment Number", regulatory.bseEnlistmentNo],
+        ["NISM Certification", regulatory.nismCert],
+        ["Validity of Registration", regulatory.validity],
+        ["Registered Office", regulatory.registeredAddress],
+        ["Principal Officer", `${regulatory.principalOfficer} · ${contact.phone} · ${contact.email}`],
+        ["Grievance Officer", `${regulatory.grievanceOfficer} · ${contact.grievanceEmail}`],
+      ];
+      document.getElementById("comp-reg-kv").innerHTML = regRows
+        .map(([k, v]) => `<div class="kv-row"><div class="kv-key">${k}</div><div class="kv-val">${v}</div></div>`)
+        .join("");
+
+      document.getElementById("comp-monthly-body").innerHTML = monthlyComplaintsTable
+        .map(
+          (r) => `
+          <tr class="${r.isTotal ? "is-total" : ""}">
+            <td data-label="Received From">${r.source}</td>
+            <td data-label="Pending Last Month" class="tabular">${r.pendingStart}</td>
+            <td data-label="Received" class="tabular">${r.received}</td>
+            <td data-label="Resolved" class="tabular">${r.resolved}</td>
+            <td data-label="Total Pending" class="tabular">${r.totalPending}</td>
+            <td data-label="Pending > 3M" class="tabular">${r.pending3M}</td>
+            <td data-label="Avg Days" class="tabular">${r.avgDays}</td>
+          </tr>`
+        )
+        .join("");
+
+      document.getElementById("comp-annual-body").innerHTML = annualComplaintsTable
+        .map(
+          (r) => `
+          <tr>
+            <td data-label="Financial Year" class="tabular">${r.year}</td>
+            <td data-label="Carried Forward" class="tabular">${r.carriedForward}</td>
+            <td data-label="Received" class="tabular">${r.received}</td>
+            <td data-label="Resolved" class="tabular">${r.resolved}</td>
+            <td data-label="Pending" class="tabular">${r.pending}</td>
+          </tr>`
+        )
+        .join("");
+
+      document.getElementById("grievance-list").innerHTML = `
+        <li><strong>Level 1 (Internal Desk):</strong> Write to ${contact.grievanceEmail} or call ${contact.phone} (${contact.workingHours}).</li>
+        <li><strong>Level 2 (SEBI SCORES):</strong> Lodge complaints at <a href="${regulatory.scoresUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${regulatory.scoresUrl}</a>.</li>
+        <li><strong>Level 3 (Smart ODR):</strong> Online conciliation/arbitration at <a href="${regulatory.odrUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${regulatory.odrUrl}</a>.</li>
+      `;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enquiry &amp; Onboarding — Kaveri Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div id="site-strip"></div>
+    <div id="site-header"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="breadcrumb">HOME / CONTACT &amp; ONBOARDING</div>
+          <h1 class="page-title">Start an onboarding enquiry or contact the compliance desk.</h1>
+          <p class="page-lead">
+            Submit your details below. Our desk responds within 1 business day with the scope document, KRA KYC link, and MITC agreement.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="grid-2" style="align-items:start">
+            <form class="card" id="contact-form" style="display:grid; gap:1rem">
+              <div class="input-group">
+                <label for="c-name"><span>Full Name (as per PAN)</span></label>
+                <input type="text" id="c-name" class="input-control" required placeholder="e.g. Karthik Subramanian" />
+              </div>
+              <div class="input-group">
+                <label for="c-email"><span>Email Address</span></label>
+                <input type="email" id="c-email" class="input-control" required placeholder="name@example.com" />
+              </div>
+              <div class="input-group">
+                <label for="c-phone"><span>Phone Number</span></label>
+                <input type="tel" id="c-phone" class="input-control" required placeholder="+91 98XXX XXXXX" />
+              </div>
+              <div class="input-group">
+                <label for="c-interest"><span>Program / Research Desk</span></label>
+                <select id="c-interest" class="input-control">
+                  <option value="Swing Pulse">Swing Pulse (6 Months)</option>
+                  <option value="Compounder Desk">Compounder Desk (12 Months)</option>
+                  <option value="All-Access Desk">All-Access Desk (12 Months)</option>
+                  <option value="Fundamental Forensics & Valuation">Kaveri Academy — Track 01</option>
+                  <option value="Market Structure, Momentum & Risk">Kaveri Academy — Track 02</option>
+                  <option value="Complete Market Practitioner Program">Kaveri Academy — Fellowship</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="c-notes"><span>Notes / Questions</span></label>
+                <textarea id="c-notes" rows="4" class="input-control" style="min-height:100px" placeholder="Share your capital horizon or any compliance questions..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%">Submit Onboarding Enquiry &rarr;</button>
+              <p id="c-status" style="display:none; font-size:0.86rem; color:var(--accent-primary); margin:0"></p>
+            </form>
+
+            <div style="display:grid; gap:1.25rem">
+              <article class="card">
+                <div class="section-kicker">Direct Desk Details</div>
+                <h3 class="card-title">Chennai Office &amp; Hours</h3>
+                <div class="kv-grid" id="contact-kv" style="margin-top:0.85rem"></div>
+              </article>
+              <article class="card">
+                <div class="section-kicker">Before You Pay</div>
+                <h3 class="card-title">Mandatory KYC Checklist</h3>
+                <ul class="feature-list">
+                  <li>PAN Card &amp; SEBI-registered KRA KYC status</li>
+                  <li>Digital consent to Most Important Terms &amp; Conditions (MITC)</li>
+                  <li>Verifiable bank/UPI payment strictly to Kaveri Research account</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script type="module">
+      import { initLayout } from "./scripts/layout.js";
+      import { SITE_CONFIG } from "./config/site.js";
+      initLayout("contact");
+
+      const { contact, regulatory } = SITE_CONFIG;
+      const params = new URLSearchParams(window.location.search);
+      const prefill = params.get("interest");
+      if (prefill) {
+        const sel = document.getElementById("c-interest");
+        for (const opt of sel.options) {
+          if (opt.value === prefill) sel.value = prefill;
+        }
+      }
+
+      document.getElementById("contact-kv").innerHTML = [
+        ["Research Desk", contact.email],
+        ["Grievance Desk", contact.grievanceEmail],
+        ["Telephone", contact.phone],
+        ["Office", regulatory.registeredAddress],
+        ["Hours & SLA", `${contact.workingHours} · ${contact.sla}`],
+      ]
+        .map(([k, v]) => `<div class="kv-row"><div class="kv-key">${k}</div><div class="kv-val">${v}</div></div>`)
+        .join("");
+
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("c-name").value.trim();
+        const status = document.getElementById("c-status");
+        status.textContent = `Thank you, ${name}. Your enquiry is logged. Our compliance desk will send the KRA KYC & MITC onboarding packet within 1 business day.`;
+        status.style.display = "block";
+        e.target.reset();
+      });
+    </script>
+  </body>
+</html>
