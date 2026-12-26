@@ -42,6 +42,17 @@ A multi-page, fully responsive institutional equity research and investor educat
     └── images/          # Editorial imagery
 ```
 
+## One-Step Deploy to Netlify
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/vintushtech-code/Investment-Analysist-Website)
+
+This repository is pre-configured for **zero-build, one-step Netlify deployment** via `netlify.toml`:
+- **Publish directory:** `.` (no build command required)
+- **Netlify Forms:** The enquiry form in `contact.html` (`name="onboarding-enquiry"`) is wired with `data-netlify="true"` and honeypot spam protection so submissions automatically appear in your Netlify Forms dashboard.
+- **Security & Caching Headers:** Configured in `netlify.toml` along with a branded `404.html` fallback.
+
+You can also drag-and-drop the folder into [Netlify Drop](https://app.netlify.com/drop) or connect `vintushtech-code/Investment-Analysist-Website` in **Netlify → Add new site → Import an existing project** and click **Deploy site**.
+
 ## Local Development
 
 Because the site uses ES modules (`<script type="module">`), serve the directory over a local HTTP server:

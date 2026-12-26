@@ -28,22 +28,34 @@
       <section class="section">
         <div class="container">
           <div class="grid-2" style="align-items:start">
-            <form class="card" id="contact-form" style="display:grid; gap:1rem">
+            <form
+              class="card"
+              id="contact-form"
+              name="onboarding-enquiry"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              style="display:grid; gap:1rem"
+            >
+              <input type="hidden" name="form-name" value="onboarding-enquiry" />
+              <p class="sr-only" style="display:none">
+                <label>Do not fill this out: <input name="bot-field" /></label>
+              </p>
               <div class="input-group">
                 <label for="c-name"><span>Full Name (as per PAN)</span></label>
-                <input type="text" id="c-name" class="input-control" required placeholder="e.g. Karthik Subramanian" />
+                <input type="text" id="c-name" name="fullName" class="input-control" required placeholder="e.g. Karthik Subramanian" />
               </div>
               <div class="input-group">
                 <label for="c-email"><span>Email Address</span></label>
-                <input type="email" id="c-email" class="input-control" required placeholder="name@example.com" />
+                <input type="email" id="c-email" name="email" class="input-control" required placeholder="name@example.com" />
               </div>
               <div class="input-group">
                 <label for="c-phone"><span>Phone Number</span></label>
-                <input type="tel" id="c-phone" class="input-control" required placeholder="+91 98XXX XXXXX" />
+                <input type="tel" id="c-phone" name="phone" class="input-control" required placeholder="+91 98XXX XXXXX" />
               </div>
               <div class="input-group">
                 <label for="c-interest"><span>Program / Research Desk</span></label>
-                <select id="c-interest" class="input-control">
+                <select id="c-interest" name="interest" class="input-control">
                   <option value="Swing Pulse">Swing Pulse (6 Months)</option>
                   <option value="Compounder Desk">Compounder Desk (12 Months)</option>
                   <option value="All-Access Desk">All-Access Desk (12 Months)</option>
@@ -54,7 +66,7 @@
               </div>
               <div class="input-group">
                 <label for="c-notes"><span>Notes / Questions</span></label>
-                <textarea id="c-notes" rows="4" class="input-control" style="min-height:100px" placeholder="Share your capital horizon or any compliance questions..."></textarea>
+                <textarea id="c-notes" name="notes" rows="4" class="input-control" style="min-height:100px" placeholder="Share your capital horizon or any compliance questions..."></textarea>
               </div>
               <button type="submit" class="btn btn-primary" style="width:100%">Submit Onboarding Enquiry &rarr;</button>
               <p id="c-status" style="display:none; font-size:0.86rem; color:var(--accent-primary); margin:0"></p>
@@ -108,13 +120,23 @@
         .map(([k, v]) => `<div class="kv-row"><div class="kv-key">${k}</div><div class="kv-val">${v}</div></div>`)
         .join("");
 
-      document.getElementById("contact-form").addEventListener("submit", (e) => {
+      document.getElementById("contact-form").addEventListener("submit", async (e) => {
         e.preventDefault();
+        const form = e.target;
         const name = document.getElementById("c-name").value.trim();
         const status = document.getElementById("c-status");
+        try {
+          await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(new FormData(form)).toString(),
+          });
+        } catch (_) {
+          // Graceful fallback during local static preview
+        }
         status.textContent = `Thank you, ${name}. Your enquiry is logged. Our compliance desk will send the KRA KYC & MITC onboarding packet within 1 business day.`;
         status.style.display = "block";
-        e.target.reset();
+        form.reset();
       });
     </script>
   </body>
