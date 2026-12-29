@@ -1,81 +1,40 @@
-# Kaveri Research — Investment Analysis & Equity Research Website
+# Kaveri Research - Equity Research Demo (Built by vintushtech)
 
-A multi-page, fully responsive institutional equity research and investor education website built with semantic HTML5, modern CSS custom properties, and modular ES6+ JavaScript—with zero external build or framework dependencies.
+An illustrative, multi-page SEBI Research Analyst demo website created by [vintushtech](https://vintushtech.com/). Built with semantic HTML5, CSS custom properties, and modular ES6+ JavaScript with zero build step.
 
-## Features
+> **Demo Website -** This is a visual demonstration created by **vintushtech** (`https://vintushtech.com/`). All content, data, services, and representations are illustrative and should not be considered real or authoritative.
 
-- **7-Page Multi-Page Architecture:**
-  - `index.html` — Executive overview, dual-pillar summary, recent equity research preview, analytical suite callout, and operating principles.
-  - `research.html` — Filterable equity research ledger (`Swing Setup`, `Value Compounder`, `Special Situation`), 4-stage forensic screening methodology, and sample initiation memo structure.
-  - `academy.html` — Structured curriculum tracks, corporate case studies, and Academy FAQs.
-  - `calculators.html` — Interactive **Wealth & CAGR Modeler**, **Position Sizing & Risk-Reward Calculator**, and **Asymmetric Drawdown Recovery Table**.
-  - `about.html` — Fixed 6-step client onboarding sequence, transparent fee-only pricing tiers, and out-of-scope boundaries.
-  - `compliance.html` — SEBI Registration Particulars, Monthly & Annual Investor Complaints tables, MITC (Most Important Terms & Conditions), and Grievance Escalation Matrix (SEBI SCORES & Smart ODR).
-  - `contact.html` — Onboarding enquiry form with plan prefill, mandatory KRA KYC checklist, and desk SLA details.
-- **Responsive Across All Screen Sizes:**
-  - Mobile-first CSS Grid and Flexbox from `320px` mobile through `768px` tablet, `1280px` laptop, `1440px` desktop, and ultrawide displays.
-  - Non-clipping top SEBI compliance strip, sticky header with mobile drawer, ≥44px touch targets, and stacked card layout for data tables on narrow screens.
-- **Theme & Accessibility Controls:**
-  - **Paper (Light)** and **Obsidian (Dark)** theme toggle persisted in `localStorage`.
-  - **Font-Size Scaling (`A-` / `A` / `A+`)** and `prefers-reduced-motion` support.
-- **Single-File Configuration:**
-  - Customize brand name, SEBI/BSE registration numbers, contacts, complaints data, research calls, academy tracks, and pricing in `config/site.js`.
+## Highlights
 
-## Project Structure
+- **Auto-Closing Demo Disclaimer:** High-contrast top disclaimer strip with a `Build This for Your Firm ->` CTA that automatically closes after 3 seconds, paired with a persistent **Disclaimer** toggle button in the header (plus mobile drawer and footer controls) to re-open and read it anytime.
+- **vintushtech Branding & Live Conversion Links:** Official favicon, touch icon, header/footer logo, Open Graph metadata, and direct links to all 6 dedicated services and the live demos hub.
+- **7-Page Static Architecture:**
+  - `index.html` - Overview, dual pillars, sample research calls, calculators callout, and 6 vintushtech services grid.
+  - `research.html` - Filterable research ledger (`Swing Setup`, `Value Compounder`, `Special Situation`), 4-stage screening funnel, and memo format.
+  - `academy.html` - Cohort tracks, sample case studies, and FAQs.
+  - `calculators.html` - Interactive **Wealth & CAGR Modeler**, **Position Sizing & Risk-Reward Calculator**, and **Drawdown Recovery Table**.
+  - `about.html` - 6-step onboarding sequence, illustrative fee-only pricing tiers, and scope boundaries.
+  - `compliance.html` - Illustrative SEBI registration particulars, monthly/annual complaints tables, MITC summary, and grievance escalation links.
+  - `contact.html` - Static demo enquiry form displaying a clear demo notice on submit with a CTA to `https://vintushtech.com/contact/`.
+- **Performance & Accessibility:** Optimized progressive JPEG assets (~81% smaller), light/dark theme toggle, `A- / A / A+` font scaling, keyboard-friendly navigation, and `prefers-reduced-motion` support.
 
-```text
-├── index.html
-├── research.html
-├── academy.html
-├── calculators.html
-├── about.html
-├── compliance.html
-├── contact.html
-├── config/
-│   └── site.js          # Central brand, regulatory, research & pricing config
-├── scripts/
-│   └── layout.js        # Shared compliance strip, header, mobile drawer & footer
-├── styles/
-│   ├── tokens.css       # Light/Dark color tokens & typography scale
-│   └── main.css         # Responsive layout, grids, tables & components
-└── assets/
-    └── images/          # Editorial imagery
-```
+## Live Service Links
 
-## One-Step Deploy to Netlify
+- `01` Anti-Piracy PDF Protection (PDF DRM): https://vintushtech.com/services/pdf-drm-research-analysts/
+- `02` SEBI Registration & Compliance Setup (KP RegTech): https://www.kpregtech.com/services/
+- `03` Encrypted Client Portals: https://vintushtech.com/services/sebi-client-portals/
+- `04` SEBI-Compliant Websites: https://vintushtech.com/services/sebi-compliant-websites/
+- `05` Ongoing Audits & Compliance Software: https://vintushtech.com/services/sebi-audit-compliance-software/
+- `06` SEBI Digital Accessibility Compliance: https://vintushtech.com/services/sebi-digital-accessibility/
+- All Live Demos Hub: https://vintushtech.com/demos/
+- Consultation / Contact: https://vintushtech.com/contact/
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/vintushtech-code/Investment-Analysist-Website)
-
-This repository is pre-configured for **zero-build, one-step Netlify deployment** via `netlify.toml`:
-- **Publish directory:** `.` (no build command required)
-- **Netlify Forms:** The enquiry form in `contact.html` (`name="onboarding-enquiry"`) is wired with `data-netlify="true"` and honeypot spam protection so submissions automatically appear in your Netlify Forms dashboard.
-- **Security & Caching Headers:** Configured in `netlify.toml` along with a branded `404.html` fallback.
-
-You can also drag-and-drop the folder into [Netlify Drop](https://app.netlify.com/drop) or connect `vintushtech-code/Investment-Analysist-Website` in **Netlify → Add new site → Import an existing project** and click **Deploy site**.
-
-## Local Development
+## Local Preview
 
 Because the site uses ES modules (`<script type="module">`), serve the directory over a local HTTP server:
 
 ```bash
-# Using Python
 python -m http.server 4173
-
-# Or using Node.js
-npx serve -l 4173
 ```
 
-Then open `http://localhost:4173` in your browser.
-
-## Customization
-
-Edit `config/site.js` to update:
-- `brand` (name, tagline, city)
-- `regulatory` (SEBI registration number, BSE enlistment number, NISM certification, Principal & Grievance Officers)
-- `contact` (email, grievance email, phone, working hours)
-- `monthlyComplaintsTable` & `annualComplaintsTable`
-- `researchCalls`, `academyCourses`, and `pricingPlans`
-
-## Disclaimer
-
-This website template is structured for SEBI Research Analyst compliance disclosures. Investment in securities market are subject to market risks; read all related documents carefully before investing.
+Open `http://localhost:4173` in your browser.

@@ -3,7 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Enquiry &amp; Onboarding — Kaveri Research</title>
+    <title>Demo Enquiry Form - Kaveri Research Demo | Built by vintushtech</title>
+    <meta name="description" content="Illustrative onboarding enquiry form. Demo built by vintushtech - contact vintushtech directly for real projects." />
+    <link rel="icon" type="image/x-icon" href="https://vintushtech.com/static/website/images/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="64x64" href="https://vintushtech.com/static/website/images/favicon-64.png" />
+    <link rel="apple-touch-icon" href="https://vintushtech.com/static/website/images/favicon-64.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kaveri Research (Demo by vintushtech)" />
+    <meta property="og:title" content="Demo Enquiry Form - Kaveri Research Demo | Built by vintushtech" />
+    <meta property="og:description" content="Illustrative onboarding enquiry form built by vintushtech." />
+    <meta property="og:url" content="https://investment-analyst.netlify.app/contact.html" />
+    <meta property="og:image" content="https://vintushtech.com/static/website/images/favicon-64.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Demo Enquiry Form - Kaveri Research Demo | Built by vintushtech" />
+    <meta name="twitter:description" content="Illustrative onboarding enquiry form built by vintushtech." />
+    <meta name="twitter:image" content="https://vintushtech.com/static/website/images/favicon-64.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -11,16 +25,15 @@
     <link rel="stylesheet" href="./styles/main.css" />
   </head>
   <body>
-    <div id="site-strip"></div>
     <div id="site-header"></div>
 
     <main>
       <section class="page-hero">
         <div class="container">
-          <div class="breadcrumb">HOME / CONTACT &amp; ONBOARDING</div>
-          <h1 class="page-title">Start an onboarding enquiry or contact the compliance desk.</h1>
+          <div class="breadcrumb">HOME / CONTACT (DEMO)</div>
+          <h1 class="page-title">Preview the onboarding enquiry form.</h1>
           <p class="page-lead">
-            Submit your details below. Our desk responds within 1 business day with the scope document, KRA KYC link, and MITC agreement.
+            Static demo form only - no data is transmitted or stored. To build a site like this, contact vintushtech directly.
           </p>
         </div>
       </section>
@@ -28,30 +41,18 @@
       <section class="section">
         <div class="container">
           <div class="grid-2" style="align-items:start">
-            <form
-              class="card"
-              id="contact-form"
-              name="onboarding-enquiry"
-              method="POST"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
-              style="display:grid; gap:1rem"
-            >
-              <input type="hidden" name="form-name" value="onboarding-enquiry" />
-              <p class="sr-only" style="display:none">
-                <label>Do not fill this out: <input name="bot-field" /></label>
-              </p>
+            <form class="card" id="contact-form" style="display:grid; gap:0.95rem">
               <div class="input-group">
                 <label for="c-name"><span>Full Name (as per PAN)</span></label>
-                <input type="text" id="c-name" name="fullName" class="input-control" required placeholder="e.g. Karthik Subramanian" />
+                <input type="text" id="c-name" name="fullName" class="input-control" autocomplete="name" required placeholder="e.g. Karthik Subramanian" />
               </div>
               <div class="input-group">
                 <label for="c-email"><span>Email Address</span></label>
-                <input type="email" id="c-email" name="email" class="input-control" required placeholder="name@example.com" />
+                <input type="email" id="c-email" name="email" class="input-control" autocomplete="email" required placeholder="name@example.com" />
               </div>
               <div class="input-group">
                 <label for="c-phone"><span>Phone Number</span></label>
-                <input type="tel" id="c-phone" name="phone" class="input-control" required placeholder="+91 98XXX XXXXX" />
+                <input type="tel" id="c-phone" name="phone" class="input-control" autocomplete="tel" required placeholder="+91 98XXX XXXXX" />
               </div>
               <div class="input-group">
                 <label for="c-interest"><span>Program / Research Desk</span></label>
@@ -59,32 +60,51 @@
                   <option value="Swing Pulse">Swing Pulse (6 Months)</option>
                   <option value="Compounder Desk">Compounder Desk (12 Months)</option>
                   <option value="All-Access Desk">All-Access Desk (12 Months)</option>
-                  <option value="Fundamental Forensics & Valuation">Kaveri Academy — Track 01</option>
-                  <option value="Market Structure, Momentum & Risk">Kaveri Academy — Track 02</option>
-                  <option value="Complete Market Practitioner Program">Kaveri Academy — Fellowship</option>
+                  <option value="Fundamental Forensics & Valuation">Kaveri Academy - Track 01</option>
+                  <option value="Market Structure & Risk Control">Kaveri Academy - Track 02</option>
+                  <option value="Complete Market Practitioner">Kaveri Academy - Fellowship</option>
                 </select>
               </div>
               <div class="input-group">
                 <label for="c-notes"><span>Notes / Questions</span></label>
-                <textarea id="c-notes" name="notes" rows="4" class="input-control" style="min-height:100px" placeholder="Share your capital horizon or any compliance questions..."></textarea>
+                <textarea id="c-notes" name="notes" rows="4" class="input-control" style="min-height:96px" placeholder="Share a sample question..."></textarea>
               </div>
-              <button type="submit" class="btn btn-primary" style="width:100%">Submit Onboarding Enquiry &rarr;</button>
-              <p id="c-status" style="display:none; font-size:0.86rem; color:var(--accent-primary); margin:0"></p>
+              <button type="submit" class="btn btn-primary" style="width:100%">Test Demo Submit &rarr;</button>
+
+              <div class="demo-form-notice" id="c-status" role="status" aria-live="polite" hidden>
+                <p><strong>Demo Notice -</strong> <span id="c-status-msg">No enquiry was submitted or stored.</span></p>
+                <div>
+                  <a href="https://vintushtech.com/contact/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Contact vintushtech &rarr;</a>
+                </div>
+              </div>
             </form>
 
-            <div style="display:grid; gap:1.25rem">
-              <article class="card">
-                <div class="section-kicker">Direct Desk Details</div>
-                <h3 class="card-title">Chennai Office &amp; Hours</h3>
-                <div class="kv-grid" id="contact-kv" style="margin-top:0.85rem"></div>
+            <div style="display:grid; gap:1.15rem">
+              <article class="card card-featured">
+                <div class="section-kicker">Build With vintushtech</div>
+                <h3 class="card-title">Real Enquiry? Talk to Our Team</h3>
+                <p class="card-copy" style="margin-bottom:1rem">
+                  Get a SEBI-compliant website, encrypted client portal, PDF DRM, or accessibility setup built for your firm.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.6rem">
+                  <a href="https://vintushtech.com/contact/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Book Call &rarr;</a>
+                  <a href="https://vintushtech.com/demos/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">All Live Demos &rarr;</a>
+                </div>
               </article>
+
               <article class="card">
-                <div class="section-kicker">Before You Pay</div>
-                <h3 class="card-title">Mandatory KYC Checklist</h3>
+                <div class="section-kicker">Illustrative Desk Details</div>
+                <h3 class="card-title">Sample Contact Card (Demo)</h3>
+                <div class="kv-grid" id="contact-kv" style="margin-top:0.8rem"></div>
+              </article>
+
+              <article class="card">
+                <div class="section-kicker">Onboarding Checklist</div>
+                <h3 class="card-title">Typical KYC Flow</h3>
                 <ul class="feature-list">
-                  <li>PAN Card &amp; SEBI-registered KRA KYC status</li>
-                  <li>Digital consent to Most Important Terms &amp; Conditions (MITC)</li>
-                  <li>Verifiable bank/UPI payment strictly to Kaveri Research account</li>
+                  <li>PAN &amp; SEBI-registered KRA KYC status</li>
+                  <li>Digital consent to MITC terms</li>
+                  <li>Traceable bank/UPI payment verification</li>
                 </ul>
               </article>
             </div>
@@ -120,22 +140,14 @@
         .map(([k, v]) => `<div class="kv-row"><div class="kv-key">${k}</div><div class="kv-val">${v}</div></div>`)
         .join("");
 
-      document.getElementById("contact-form").addEventListener("submit", async (e) => {
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const form = e.target;
-        const name = document.getElementById("c-name").value.trim();
-        const status = document.getElementById("c-status");
-        try {
-          await fetch("/", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: new URLSearchParams(new FormData(form)).toString(),
-          });
-        } catch (_) {
-          // Graceful fallback during local static preview
-        }
-        status.textContent = `Thank you, ${name}. Your enquiry is logged. Our compliance desk will send the KRA KYC & MITC onboarding packet within 1 business day.`;
-        status.style.display = "block";
+        const name = document.getElementById("c-name").value.trim() || "Visitor";
+        const notice = document.getElementById("c-status");
+        const msg = document.getElementById("c-status-msg");
+        msg.textContent = `Thanks, ${name}. This is a static demo form built by vintushtech - no data was sent or saved. Reach us directly for a real enquiry.`;
+        notice.hidden = false;
         form.reset();
       });
     </script>
