@@ -95,17 +95,26 @@ div[id] {
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.3rem 0.72rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .text-link:hover {
-  color: var(--text-secondary);
+  background-color: var(--btn-solid-bg);
+  border-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
 }
 
 /* 1. Sticky Top Chrome (Auto-closing Demo Disclaimer + Single-Canvas Header) */
@@ -152,10 +161,24 @@ div[id] {
 }
 
 .demo-strip-text a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0.1rem 0.5rem;
+  margin-inline: 0.15rem;
+  border: 1px solid var(--strip-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--strip-text);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.demo-strip-text a:hover {
+  background-color: var(--strip-text);
+  color: var(--strip-bg);
+  border-color: var(--strip-text);
 }
 
 .demo-strip-actions {
@@ -591,17 +614,26 @@ html[data-theme="dark"] .brand-logo-img {
 }
 
 .hero-credit {
-  display: inline-block;
-  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 0.8rem;
   font-weight: 500;
-  color: var(--text-muted);
-  margin-bottom: 0.85rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .hero-credit:hover {
-  color: var(--text-primary);
+  background-color: var(--btn-solid-bg);
+  border-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
 }
 
 .breadcrumb {
@@ -1085,16 +1117,26 @@ html[data-theme="dark"] .brand-logo-img {
 
 .service-row-link {
   justify-self: start;
-  margin-top: 0.15rem;
-  font-size: 0.86rem;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.3rem 0.72rem;
+  margin-top: 0.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
   color: var(--text-primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .service-row-link:hover {
-  color: var(--text-secondary);
+  background-color: var(--btn-solid-bg);
+  border-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
 }
 
 .service-preview {
@@ -1539,19 +1581,26 @@ details.faq-item p {
 }
 
 .footer-disclaimer-btn {
-  border: 0;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.3rem 0.72rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-primary);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 500;
+  line-height: 1.2;
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .footer-disclaimer-btn:hover {
-  color: var(--text-secondary);
+  background-color: var(--btn-solid-bg);
+  border-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
 }
 
 .footer-demo-disclaimer {
@@ -1564,14 +1613,29 @@ details.faq-item p {
   margin-bottom: 1rem;
 }
 
-.footer-demo-disclaimer strong,
-.footer-demo-disclaimer a {
+.footer-demo-disclaimer strong {
   color: var(--text-primary);
 }
 
 .footer-demo-disclaimer a {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0.15rem 0.55rem;
+  margin-inline: 0.15rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.footer-demo-disclaimer a:hover {
+  background-color: var(--btn-solid-bg);
+  border-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
 }
 
 .footer-disclaimer {
@@ -1587,13 +1651,29 @@ details.faq-item p {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 0.75rem;
   font-size: 0.78rem;
   color: var(--text-muted);
 }
 
 .footer-bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.2rem 0.6rem;
+  margin-inline: 0.15rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--text-primary);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.footer-bottom a:hover {
+  background-color: var(--btn-solid-bg);
+  border-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
 }
