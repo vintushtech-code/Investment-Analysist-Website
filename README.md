@@ -1,22 +1,17 @@
-# Kaveri Research - Equity Research Demo (Built by vintushtech)
+# Vintushtech Research Analyst Demo
 
-An illustrative, multi-page SEBI Research Analyst demo website created by [vintushtech](https://vintushtech.com/). Built with semantic HTML5, CSS custom properties, and modular ES6+ JavaScript with zero build step.
+An illustrative, multi-page SEBI Research Analyst demo website created by [vintushtech](https://vintushtech.com/). Built with semantic HTML5, flat matte CSS custom properties, and modular ES6+ JavaScript with zero build step.
 
 > **Demo Website -** This is a visual demonstration created by **vintushtech** (`https://vintushtech.com/`). All content, data, services, and representations are illustrative and should not be considered real or authoritative.
 
 ## Highlights
 
-- **Auto-Closing Demo Disclaimer:** High-contrast top disclaimer strip with a `Build This for Your Firm ->` CTA that automatically closes after 3 seconds, paired with a persistent **Disclaimer** toggle button in the header (plus mobile drawer and footer controls) to re-open and read it anytime.
-- **vintushtech Branding & Live Conversion Links:** Official favicon, touch icon, header/footer logo, Open Graph metadata, and direct links to all 6 dedicated services and the live demos hub.
-- **7-Page Static Architecture:**
-  - `index.html` - Overview, dual pillars, sample research calls, calculators callout, and 6 vintushtech services grid.
-  - `research.html` - Filterable research ledger (`Swing Setup`, `Value Compounder`, `Special Situation`), 4-stage screening funnel, and memo format.
-  - `academy.html` - Cohort tracks, sample case studies, and FAQs.
-  - `calculators.html` - Interactive **Wealth & CAGR Modeler**, **Position Sizing & Risk-Reward Calculator**, and **Drawdown Recovery Table**.
-  - `about.html` - 6-step onboarding sequence, illustrative fee-only pricing tiers, and scope boundaries.
-  - `compliance.html` - Illustrative SEBI registration particulars, monthly/annual complaints tables, MITC summary, and grievance escalation links.
-  - `contact.html` - Static demo enquiry form displaying a clear demo notice on submit with a CTA to `https://vintushtech.com/contact/`.
-- **Performance & Accessibility:** Optimized progressive JPEG assets (~81% smaller), light/dark theme toggle, `A- / A / A+` font scaling, keyboard-friendly navigation, and `prefers-reduced-motion` support.
+- **Minimal Architectural System:** Single matte background canvas per page (light paper and dark charcoal themes), single font family (`Plus Jakarta Sans`), single-color headings closely scaled to body copy, zero badges, zero gradients, and zero glowing effects.
+- **Interactive 6-Service Showcase:** Hairline-divided accordion rows with animated bottom rule sweeps and synchronized cross-fading preview photography linking directly to all 6 dedicated live service pages.
+- **Auto-Closing Demo Disclaimer:** Top disclaimer strip with `Build This for Your Firm ->` CTA that auto-closes after 3 seconds on load, plus persistent replay buttons in the header, mobile drawer, and footer.
+- **Illustrative Compliance Data:** Section 2 of `compliance.html` includes internally consistent fake monthly and annual investor complaints data clearly labeled as demo data.
+- **Domain Imagery on Every Page:** Optimized progressive JPEG editorial and capability visuals across all pages (`index.html`, `research.html`, `academy.html`, `calculators.html`, `about.html`, `compliance.html`, `contact.html`, and `404.html`).
+- **Static Demo Form:** `contact.html` displays a clear demo notice on submit with a button to `https://vintushtech.com/contact/`. Zero network POSTs or dead `href="#"` links.
 
 ## Live Service Links
 
@@ -30,8 +25,6 @@ An illustrative, multi-page SEBI Research Analyst demo website created by [vintu
 - Consultation / Contact: https://vintushtech.com/contact/
 
 ## Local Preview
-
-Because the site uses ES modules (`<script type="module">`), serve the directory over a local HTTP server:
 
 ```bash
 python -m http.server 4173

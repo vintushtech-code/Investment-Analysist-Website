@@ -15,11 +15,6 @@ export function initLayout(activePage) {
   const { brand, regulatory, vintushtech: vt } = SITE_CONFIG;
 
   const headerHost = document.getElementById("site-header");
-  const stripHost = document.getElementById("site-strip");
-  if (stripHost) {
-    stripHost.remove();
-  }
-
   if (headerHost) {
     const navLinksHtml = NAV_ITEMS.map(
       (n) => `<a href="${n.href}" class="${n.key === activePage ? "is-active" : ""}">${n.label}</a>`
@@ -41,7 +36,7 @@ export function initLayout(activePage) {
             </p>
             <div class="demo-strip-actions">
               <a href="${vt.contactUrl}" target="_blank" rel="noopener noreferrer" class="demo-strip-cta">Build This for Your Firm &rarr;</a>
-              <span class="demo-strip-timer" id="demo-strip-timer" aria-hidden="true">3s</span>
+              <span class="demo-strip-timer" id="demo-strip-timer" aria-hidden="true">Closing in 3s</span>
               <button type="button" class="demo-strip-close" id="demo-disclaimer-close" aria-label="Close disclaimer">&times;</button>
             </div>
           </div>
@@ -59,12 +54,9 @@ export function initLayout(activePage) {
                 title="Built by vintushtech"
                 aria-label="Visit vintushtech (opens in new tab)"
               >
-                <img src="${vt.logoUrl}" alt="vintushtech logo" width="32" height="32" class="brand-logo-img" />
+                <img src="${vt.logoUrl}" alt="vintushtech logo" width="30" height="30" class="brand-logo-img" />
               </a>
-              <a href="/index.html" class="brand-text">
-                <span class="brand-name">${brand.name}</span>
-                <span class="brand-sub">Demo by vintushtech</span>
-              </a>
+              <a href="/index.html" class="brand-name">${brand.name}</a>
             </div>
 
             <nav class="nav-desktop" aria-label="Primary Navigation">
@@ -78,7 +70,8 @@ export function initLayout(activePage) {
                 id="demo-disclaimer-toggle"
                 aria-expanded="true"
                 aria-controls="demo-disclaimer-strip"
-                title="Hide or re-open demo disclaimer"
+                aria-label="Hide demo disclaimer"
+                title="Hide demo disclaimer"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <circle cx="12" cy="12" r="10" />
@@ -146,7 +139,7 @@ export function initLayout(activePage) {
         <div class="container">
           <div class="footer-grid">
             <div>
-              <div class="brand-lockup" style="margin-bottom:0.85rem">
+              <div class="brand-lockup" style="margin-bottom:0.8rem">
                 <a
                   href="${vt.homeUrl}"
                   target="_blank"
@@ -155,17 +148,14 @@ export function initLayout(activePage) {
                   title="Built by vintushtech"
                   aria-label="Visit vintushtech (opens in new tab)"
                 >
-                  <img src="${vt.logoUrl}" alt="vintushtech logo" width="32" height="32" class="brand-logo-img" />
+                  <img src="${vt.logoUrl}" alt="vintushtech logo" width="30" height="30" class="brand-logo-img" />
                 </a>
-                <div class="brand-text">
-                  <span class="brand-name" style="color:#ffffff">${brand.name}</span>
-                  <span class="brand-sub" style="color:#a8b1bf">Demo built by vintushtech</span>
-                </div>
+                <span class="brand-name" style="white-space:normal">${brand.name}</span>
               </div>
-              <p style="font-size:0.84rem; color:var(--text-on-ink-muted); margin:0 0 0.85rem; max-width:34ch">
-                ${brand.tagline}. Showcasing clean research layouts, risk calculators, and statutory disclosures.
+              <p style="font-size:0.86rem; color:var(--text-secondary); margin:0 0 0.75rem; max-width:34ch">
+                ${brand.tagline}. Created by vintushtech to showcase clean equity research layouts and disclosures.
               </p>
-              <div class="tabular" style="font-size:0.72rem; color:#93c5fd">
+              <div class="tabular" style="font-size:0.78rem; color:var(--text-muted)">
                 Demo SEBI: ${regulatory.sebiRegNo} &middot; BSE: ${regulatory.bseEnlistmentNo}
               </div>
             </div>
@@ -186,7 +176,7 @@ export function initLayout(activePage) {
               <h4 class="footer-heading">vintushtech Services</h4>
               <ul class="footer-links">
                 ${servicesFooterLinks}
-                <li><a href="${vt.demosUrl}" target="_blank" rel="noopener noreferrer" style="color:#93c5fd; font-weight:600">All Live Demos &rarr;</a></li>
+                <li><a href="${vt.demosUrl}" target="_blank" rel="noopener noreferrer" class="text-link">All Live Demos &rarr;</a></li>
               </ul>
             </div>
 
@@ -199,7 +189,7 @@ export function initLayout(activePage) {
                 <li><a href="${regulatory.scoresUrl}" target="_blank" rel="noopener noreferrer">SEBI SCORES Portal</a></li>
                 <li><a href="${regulatory.odrUrl}" target="_blank" rel="noopener noreferrer">Smart ODR Portal</a></li>
                 <li><button type="button" class="footer-disclaimer-btn" id="footer-disclaimer-btn">View Demo Disclaimer</button></li>
-                <li><a href="${vt.contactUrl}" target="_blank" rel="noopener noreferrer" style="color:#93c5fd; font-weight:600">Book Call &rarr;</a></li>
+                <li><a href="${vt.contactUrl}" target="_blank" rel="noopener noreferrer" class="text-link">Book Call &rarr;</a></li>
               </ul>
             </div>
           </div>
@@ -215,7 +205,7 @@ export function initLayout(activePage) {
           </div>
 
           <div class="footer-bottom">
-            <span>&copy; 2026 ${brand.name} (Demo). Created by <a href="${vt.homeUrl}" target="_blank" rel="noopener noreferrer">vintushtech</a>.</span>
+            <span>&copy; 2026 ${brand.name}. Created by <a href="${vt.homeUrl}" target="_blank" rel="noopener noreferrer">vintushtech</a>.</span>
             <span><a href="${vt.demosUrl}" target="_blank" rel="noopener noreferrer">All Live Demos</a> &middot; <a href="${vt.contactUrl}" target="_blank" rel="noopener noreferrer">Work With Us &rarr;</a></span>
           </div>
         </div>
@@ -287,7 +277,7 @@ function initDisclaimerControls() {
     if (autoClose) {
       remainingSec = AUTO_CLOSE_MS / 1000;
       if (timerBadge) {
-        timerBadge.textContent = `${remainingSec}s`;
+        timerBadge.textContent = `Closing in ${remainingSec}s`;
         timerBadge.hidden = false;
       }
       strip.classList.remove("is-counting");
@@ -297,7 +287,7 @@ function initDisclaimerControls() {
       tickInterval = window.setInterval(() => {
         remainingSec = Math.max(0, remainingSec - 1);
         if (timerBadge && remainingSec > 0) {
-          timerBadge.textContent = `${remainingSec}s`;
+          timerBadge.textContent = `Closing in ${remainingSec}s`;
         }
       }, 1000);
 
@@ -333,8 +323,7 @@ function initDisclaimerControls() {
   closeBtn?.addEventListener("click", closeDisclaimer);
 
   toggleBtn.addEventListener("click", () => {
-    const isClosed = strip.classList.contains("is-collapsed");
-    if (isClosed) {
+    if (strip.classList.contains("is-collapsed")) {
       openDisclaimer(false);
     } else {
       closeDisclaimer();

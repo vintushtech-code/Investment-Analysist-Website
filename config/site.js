@@ -1,11 +1,10 @@
 /**
- * Kaveri Research - Central Demo Site & Compliance Configuration
+ * Vintushtech Research Analyst Demo - Central Configuration
  * Illustrative equity research demo created by vintushtech (https://vintushtech.com/).
  */
 export const SITE_CONFIG = {
   brand: {
-    name: "Kaveri Research",
-    shortName: "Kaveri",
+    name: "Vintushtech Research Analyst Demo",
     tagline: "Equity Research & Investor Education Demo",
     foundedYear: 2019,
     city: "Chennai, Tamil Nadu",
@@ -21,9 +20,11 @@ export const SITE_CONFIG = {
       {
         num: "01",
         title: "Anti-Piracy PDF Protection (PDF DRM)",
-        description: "Dynamic client watermarks, controlled viewing, and access logs to deter unauthorized sharing.",
+        description: "Dynamic client watermarks, controlled browser viewing, and access logs to deter unauthorized sharing.",
         ctaLabel: "Explore PDF DRM",
         url: "https://vintushtech.com/services/pdf-drm-research-analysts/",
+        image: "./assets/images/cap-pdf-protection.jpg",
+        imageAlt: "Laptop showing a watermarked equity research report",
       },
       {
         num: "02",
@@ -31,6 +32,8 @@ export const SITE_CONFIG = {
         description: "RA/IA registration, SOPs, and regulatory onboarding delivered via partner KP RegTech.",
         ctaLabel: "KP RegTech Services",
         url: "https://www.kpregtech.com/services/",
+        image: "./assets/images/cap-sebi-registration.jpg",
+        imageAlt: "Compliance advisors reviewing SEBI registration documents at a conference table",
       },
       {
         num: "03",
@@ -38,6 +41,8 @@ export const SITE_CONFIG = {
         description: "Authenticated portals with digital KYC, MITC e-sign, and protected research delivery.",
         ctaLabel: "Explore Portals",
         url: "https://vintushtech.com/services/sebi-client-portals/",
+        image: "./assets/images/cap-client-portals.jpg",
+        imageAlt: "Desktop monitor and tablet showing an encrypted client KYC portal",
       },
       {
         num: "04",
@@ -45,6 +50,8 @@ export const SITE_CONFIG = {
         description: "Fast compliance-ready websites with Investor Charter, fee disclosures, and SCORES/ODR links.",
         ctaLabel: "Explore Websites",
         url: "https://vintushtech.com/services/sebi-compliant-websites/",
+        image: "./assets/images/hero-architecture.jpg",
+        imageAlt: "Minimal concrete and glass architectural facade representing institutional websites",
       },
       {
         num: "05",
@@ -52,6 +59,8 @@ export const SITE_CONFIG = {
         description: "Internal dashboards for filing timelines, ad-code records, and audit-ready archives.",
         ctaLabel: "Explore Software",
         url: "https://vintushtech.com/services/sebi-audit-compliance-software/",
+        image: "./assets/images/cap-audit-software.jpg",
+        imageAlt: "Laptop displaying compliance status and audit timeline dashboards",
       },
       {
         num: "06",
@@ -59,13 +68,15 @@ export const SITE_CONFIG = {
         description: "WCAG 2.1/2.2 AA, IS 17802, keyboard navigation, contrast, and tagged PDF remediation.",
         ctaLabel: "Explore Accessibility",
         url: "https://vintushtech.com/services/sebi-digital-accessibility/",
+        image: "./assets/images/cap-digital-accessibility.jpg",
+        imageAlt: "Desktop showing an accessible financial portal and tagged PDF disclosure",
       },
     ],
   },
   regulatory: {
     entityType: "Individual - Research Analyst (Demo)",
-    registeredName: "Raghavendra Rao",
-    tradeNames: "Kaveri Research & Kaveri Academy",
+    registeredName: "Raghavendra Rao (Illustrative)",
+    tradeNames: "Kaveri Research Desk (Illustrative)",
     sebiRegNo: "INH000042819",
     bseEnlistmentNo: "8104",
     nismCert: "NISM-Series-XV: Research Analyst",
@@ -78,8 +89,8 @@ export const SITE_CONFIG = {
   },
   contact: {
     phone: "+91 44 2498 6120",
-    email: "desk@kaveriresearch.in",
-    grievanceEmail: "grievances@kaveriresearch.in",
+    email: "desk@example-research.in",
+    grievanceEmail: "grievances@example-research.in",
     workingHours: "Mon-Fri, 9:00 AM - 6:00 PM IST",
     sla: "1 business day for onboarding; 21 calendar days max for grievances.",
   },
@@ -91,15 +102,15 @@ export const SITE_CONFIG = {
     { label: "Fee Model", value: "Fee-Only" },
   ],
   monthlyComplaintsTable: [
-    { source: "Directly from Investors", pendingStart: 0, received: 0, resolved: 0, totalPending: 0, pending3M: 0, avgDays: 0 },
-    { source: "SEBI (SCORES)", pendingStart: 0, received: 0, resolved: 0, totalPending: 0, pending3M: 0, avgDays: 0 },
-    { source: "Other Sources (if any)", pendingStart: 0, received: 0, resolved: 0, totalPending: 0, pending3M: 0, avgDays: 0 },
-    { source: "Grand Total", pendingStart: 0, received: 0, resolved: 0, totalPending: 0, pending3M: 0, avgDays: 0, isTotal: true },
+    { source: "Directly from Investors", pendingStart: 1, received: 3, resolved: 3, totalPending: 1, pending3M: 0, avgDays: "4.0" },
+    { source: "SEBI (SCORES)", pendingStart: 0, received: 2, resolved: 2, totalPending: 0, pending3M: 0, avgDays: "6.5" },
+    { source: "Other Sources (if any)", pendingStart: 0, received: 1, resolved: 1, totalPending: 0, pending3M: 0, avgDays: "5.0" },
+    { source: "Grand Total", pendingStart: 1, received: 6, resolved: 6, totalPending: 1, pending3M: 0, avgDays: "5.0", isTotal: true },
   ],
   annualComplaintsTable: [
-    { year: "2024-25", carriedForward: 0, received: 1, resolved: 1, pending: 0 },
-    { year: "2025-26", carriedForward: 0, received: 0, resolved: 0, pending: 0 },
-    { year: "2026-27 (YTD)", carriedForward: 0, received: 0, resolved: 0, pending: 0 },
+    { year: "2024-25", carriedForward: 0, received: 7, resolved: 6, pending: 1 },
+    { year: "2025-26", carriedForward: 1, received: 11, resolved: 11, pending: 1 },
+    { year: "2026-27 (YTD)", carriedForward: 1, received: 14, resolved: 14, pending: 1 },
   ],
   researchCalls: [
     {
@@ -201,7 +212,7 @@ export const SITE_CONFIG = {
   ],
   academyCourses: [
     {
-      code: "TRACK 01",
+      code: "Track 01",
       title: "Fundamental Forensics & Valuation",
       duration: "6 Weeks · Live + Recorded",
       price: "₹24,999",
@@ -213,7 +224,7 @@ export const SITE_CONFIG = {
       ],
     },
     {
-      code: "TRACK 02",
+      code: "Track 02",
       title: "Market Structure & Risk Control",
       duration: "6 Weeks · Live + Recorded",
       price: "₹24,999",
@@ -225,7 +236,7 @@ export const SITE_CONFIG = {
       ],
     },
     {
-      code: "FELLOWSHIP",
+      code: "Fellowship",
       title: "Complete Market Practitioner",
       duration: "12 Weeks · Cohort Mentorship",
       price: "₹42,500",

@@ -3,24 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calculators - Kaveri Research Demo | Built by vintushtech</title>
-    <meta name="description" content="Interactive CAGR, position sizing, and drawdown recovery calculators. Demo built by vintushtech." />
+    <title>Calculators - Vintushtech Research Analyst Demo</title>
+    <meta name="description" content="Interactive CAGR, position sizing, and drawdown recovery calculators. Built by vintushtech." />
     <link rel="icon" type="image/x-icon" href="https://vintushtech.com/static/website/images/favicon.ico" />
     <link rel="icon" type="image/png" sizes="64x64" href="https://vintushtech.com/static/website/images/favicon-64.png" />
     <link rel="apple-touch-icon" href="https://vintushtech.com/static/website/images/favicon-64.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Kaveri Research (Demo by vintushtech)" />
-    <meta property="og:title" content="Calculators - Kaveri Research Demo | Built by vintushtech" />
-    <meta property="og:description" content="Interactive CAGR, position sizing, and drawdown recovery calculators. Demo built by vintushtech." />
+    <meta property="og:site_name" content="Vintushtech Research Analyst Demo" />
+    <meta property="og:title" content="Calculators - Vintushtech Research Analyst Demo" />
+    <meta property="og:description" content="Interactive CAGR, position sizing, and drawdown recovery calculators. Built by vintushtech." />
     <meta property="og:url" content="https://investment-analyst.netlify.app/calculators.html" />
     <meta property="og:image" content="https://vintushtech.com/static/website/images/favicon-64.png" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Calculators - Kaveri Research Demo | Built by vintushtech" />
+    <meta name="twitter:title" content="Calculators - Vintushtech Research Analyst Demo" />
     <meta name="twitter:description" content="Interactive compounding and risk-sizing calculators built by vintushtech." />
     <meta name="twitter:image" content="https://vintushtech.com/static/website/images/favicon-64.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles/tokens.css" />
     <link rel="stylesheet" href="./styles/main.css" />
   </head>
@@ -30,23 +30,37 @@
     <main>
       <section class="page-hero">
         <div class="container">
-          <div class="breadcrumb">HOME / CALCULATORS</div>
-          <h1 class="page-title">Compounding, sizing &amp; drawdown math.</h1>
-          <p class="page-lead">
-            Three illustrative tools to model capital growth, cap per-trade risk, and estimate loss recovery.
-          </p>
+          <div class="hero-grid">
+            <div>
+              <div class="breadcrumb">Home / Calculators</div>
+              <h1 class="page-title">Compounding, sizing, and drawdown math.</h1>
+              <p class="page-lead">
+                Three illustrative tools to model capital growth, cap per-trade risk, and estimate loss recovery.
+              </p>
+            </div>
+            <figure class="editorial-frame">
+              <img
+                src="./assets/images/desk-editorial.jpg"
+                alt="Analyst desk with financial ledgers and pen"
+                width="1152"
+                height="864"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <figcaption class="editorial-caption">Illustrative portfolio math and risk-budgeting tools.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
           <div class="section-header">
-            <div class="section-kicker">Tool 01</div>
-            <h2 class="section-title">Wealth &amp; CAGR Modeler</h2>
+            <h2 class="section-title">Wealth and CAGR Modeler</h2>
           </div>
 
           <div class="grid-2" style="align-items:start">
-            <div class="card" style="display:grid; gap:1rem">
+            <div class="panel" style="gap:1rem">
               <div class="input-group">
                 <label for="cagr-principal"><span>Initial Lump Sum (₹)</span><span id="cagr-principal-label" class="tabular"></span></label>
                 <input type="range" id="cagr-principal" min="50000" max="5000000" step="25000" value="500000" />
@@ -65,8 +79,8 @@
               </div>
             </div>
 
-            <div class="card card-featured">
-              <div class="section-kicker">Projected Corpus (Illustrative)</div>
+            <div class="panel panel-strong">
+              <div style="font-size:0.8rem; color:var(--text-muted)">Projected Corpus (Illustrative)</div>
               <div class="calc-big" id="cagr-total-val"></div>
               <div class="calc-bar" aria-hidden="true">
                 <div class="calc-bar-invested" id="cagr-bar-invested"></div>
@@ -80,16 +94,15 @@
         </div>
       </section>
 
-      <section class="section section-muted">
+      <section class="section">
         <div class="container">
           <div class="section-header">
-            <div class="section-kicker">Tool 02</div>
-            <h2 class="section-title">Position Sizing &amp; Risk-Reward</h2>
+            <h2 class="section-title">Position Sizing and Risk-Reward</h2>
             <p class="section-desc">Fix max risk per idea and let stop-loss distance determine share quantity.</p>
           </div>
 
           <div class="grid-2" style="align-items:start">
-            <div class="card" style="display:grid; gap:0.85rem">
+            <div class="panel" style="gap:0.85rem">
               <div class="input-group">
                 <label for="sz-capital"><span>Total Capital (₹)</span></label>
                 <input type="number" class="input-control" id="sz-capital" value="1500000" min="10000" step="10000" />
@@ -112,8 +125,8 @@
               </div>
             </div>
 
-            <div class="card card-featured">
-              <div class="section-kicker">Calculated Position</div>
+            <div class="panel panel-strong">
+              <div style="font-size:0.8rem; color:var(--text-muted)">Calculated Position</div>
               <div class="calc-big" id="sz-qty-val"></div>
               <div class="calc-row"><span>Capital Deployed</span><strong class="tabular" id="sz-deployed-val"></strong></div>
               <div class="calc-row"><span>Risk at Stop-Loss</span><strong class="tabular" id="sz-risk-amt-val"></strong></div>
@@ -126,24 +139,38 @@
 
       <section class="section">
         <div class="container">
-          <div class="section-header">
-            <div class="section-kicker">Tool 03</div>
-            <h2 class="section-title">Drawdown Recovery Table</h2>
-            <p class="section-desc">A 50% drawdown needs a 100% gain just to break even.</p>
-          </div>
+          <div class="hero-grid" style="align-items:start">
+            <div>
+              <div class="section-header">
+                <h2 class="section-title">Drawdown Recovery Table</h2>
+                <p class="section-desc">A 50% drawdown requires a 100% gain just to break even.</p>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table responsive-stack">
+                  <thead>
+                    <tr>
+                      <th>Drawdown</th>
+                      <th>Remaining (on ₹10,00,000)</th>
+                      <th>Gain to Break Even</th>
+                      <th>Severity</th>
+                    </tr>
+                  </thead>
+                  <tbody id="drawdown-table-body"></tbody>
+                </table>
+              </div>
+            </div>
 
-          <div class="table-wrap">
-            <table class="data-table responsive-stack">
-              <thead>
-                <tr>
-                  <th>Drawdown</th>
-                  <th>Remaining (on ₹10,00,000)</th>
-                  <th>Gain to Break Even</th>
-                  <th>Severity</th>
-                </tr>
-              </thead>
-              <tbody id="drawdown-table-body"></tbody>
-            </table>
+            <figure class="editorial-frame">
+              <img
+                src="./assets/images/cap-audit-software.jpg"
+                alt="Laptop displaying structured audit timeline and tracking panels"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="editorial-caption">Disciplined tracking workflows reduce unforced drawdowns.</figcaption>
+            </figure>
           </div>
         </div>
       </section>
