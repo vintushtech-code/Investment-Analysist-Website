@@ -1,17 +1,17 @@
 # Vintushtech Research Analyst Demo
 
-An illustrative, multi-page SEBI Research Analyst demo website created by [vintushtech](https://vintushtech.com/). Built with semantic HTML5, flat matte CSS custom properties, and modular ES6+ JavaScript with zero build step.
+A content-first, multi-page SEBI Research Analyst demo website created by [vintushtech](https://vintushtech.com/). Built with semantic HTML5, custom CSS tokens, and modular ES6+ JavaScript with zero framework or build dependencies.
 
 > **Demo Website -** This is a visual demonstration created by **vintushtech** (`https://vintushtech.com/`). All content, data, services, and representations are illustrative and should not be considered real or authoritative.
 
-## Highlights
+## Design System
 
-- **Minimal Architectural System:** Single matte background canvas per page (light paper and dark charcoal themes), single font family (`Plus Jakarta Sans`), single-color headings closely scaled to body copy, zero badges, zero gradients, and zero glowing effects.
-- **Interactive 6-Service Showcase:** Hairline-divided accordion rows with animated bottom rule sweeps and synchronized cross-fading preview photography linking directly to all 6 dedicated live service pages.
-- **Auto-Closing Demo Disclaimer:** Top disclaimer strip with `Build This for Your Firm ->` CTA that auto-closes after 3 seconds on load, plus persistent replay buttons in the header, mobile drawer, and footer.
-- **Illustrative Compliance Data:** Section 2 of `compliance.html` includes internally consistent fake monthly and annual investor complaints data clearly labeled as demo data.
-- **Domain Imagery on Every Page:** Optimized progressive JPEG editorial and capability visuals across all pages (`index.html`, `research.html`, `academy.html`, `calculators.html`, `about.html`, `compliance.html`, `contact.html`, and `404.html`).
-- **Static Demo Form:** `contact.html` displays a clear demo notice on submit with a button to `https://vintushtech.com/contact/`. Zero network POSTs or dead `href="#"` links.
+- **Content-first, images-second:** Structured text, hairline-ruled ledgers, tabular data, and clean typography lead every page. Supporting imagery is capped in compact `16:10` frames (`border-radius: 6px`) with subtle neutral elevation.
+- **Single matte canvas:** Unified background color per page in both light and dark modes, single font family (`Plus Jakarta Sans`), single-color headings, zero badges, zero gradients, zero glow, and zero nested circle logo frames.
+- **Interactive 6-Service Ledger:** Hairline-divided expandable rows with animated bottom rule sweeps, scope notes, and a restrained supporting `16:10` cross-fading preview thumbnail linking to all 6 live service pages.
+- **Auto-Closing Demo Disclaimer:** Top strip with `Build This for Your Firm ->` CTA that auto-closes after 3 seconds on load, plus persistent replay controls in the header, mobile drawer, and footer.
+- **Static Demo Form:** `contact.html` displays a clear demo notice on submit with a CTA to `https://vintushtech.com/contact/`. No network POST requests.
+- **Illustrative Compliance Data:** Section 2 of `compliance.html` displays balanced fake monthly and annual investor complaints data clearly labeled as demo data.
 
 ## Live Service Links
 

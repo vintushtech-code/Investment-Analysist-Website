@@ -30,36 +30,27 @@
     <main>
       <section class="page-hero">
         <div class="container">
-          <div class="hero-grid">
-            <div>
-              <div class="breadcrumb">Home / About and Pricing</div>
-              <h1 class="page-title">Independent by design. Clear in writing.</h1>
-              <p class="page-lead">
-                Illustrative fee-only Research Analyst profile showing a transparent onboarding workflow and flat pricing tiers - zero commission conflicts.
-              </p>
-            </div>
-            <figure class="editorial-frame">
-              <img
-                src="./assets/images/cap-sebi-registration.jpg"
-                alt="Advisors reviewing onboarding and SEBI registration documents"
-                width="800"
-                height="600"
-                fetchpriority="high"
-                decoding="async"
-              />
-              <figcaption class="editorial-caption">Fee-only research onboarding built around documented KYC steps.</figcaption>
-            </figure>
+          <div class="breadcrumb">Home / About and Pricing</div>
+          <h1 class="page-title">Independent by Design, Clear in Writing</h1>
+          <p class="page-lead">
+            Illustrative fee-only Research Analyst profile outlining a documented onboarding workflow and flat subscription pricing with zero commission conflicts.
+          </p>
+          <div class="meta-strip">
+            <div><span class="meta-label">Fee Model</span><span class="meta-value">Flat Fee-Only</span></div>
+            <div><span class="meta-label">Onboarding</span><span class="meta-value">6 Fixed Steps</span></div>
+            <div><span class="meta-label">Custody</span><span class="meta-value">Client Demat Only</span></div>
+            <div><span class="meta-label">Restrictions</span><span class="meta-value">No Free Trials</span></div>
           </div>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
-          <div class="hero-grid" style="align-items:start">
+          <div class="split-content-media">
             <div>
               <div class="section-header">
                 <h2 class="section-title">From Enquiry to Written Research</h2>
-                <p class="section-desc">KRA KYC verification and MITC consent happen before paid research begins.</p>
+                <p class="section-desc">KRA KYC verification and MITC consent occur before any paid research is activated.</p>
               </div>
               <div class="ledger-grid">
                 <div class="ledger-item"><div class="ledger-num">01</div><h3 class="ledger-title">Enquiry and Scope</h3><p class="ledger-copy">Review coverage style, fee schedule, and boundaries upfront.</p></div>
@@ -71,16 +62,18 @@
               </div>
             </div>
 
-            <figure class="editorial-frame">
-              <img
-                src="./assets/images/cap-client-portals.jpg"
-                alt="Monitor and tablet showing KYC verification and compliance check workflows"
-                width="800"
-                height="600"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="editorial-caption">Authenticated client portal onboarding and digital e-sign flow.</figcaption>
+            <figure class="media-aside">
+              <div class="media-aside-frame">
+                <img
+                  src="./assets/images/cap-sebi-registration.jpg"
+                  alt="Advisors reviewing onboarding and regulatory documents"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="media-aside-caption">Documented compliance onboarding prior to research access.</figcaption>
             </figure>
           </div>
         </div>
@@ -120,12 +113,14 @@
             <p class="panel-copy">${p.subtitle}</p>
             <div class="price-tag">${p.price}</div>
             <div class="price-period">${p.period}</div>
-            <ul class="feature-list" style="margin-bottom:1.25rem">
+            <ul class="feature-list">
               ${p.features.map((f) => `<li>${f}</li>`).join("")}
             </ul>
-            <a href="./contact.html?interest=${encodeURIComponent(p.name)}" class="btn ${p.featured ? "btn-primary" : "btn-secondary"} btn-sm" style="width:100%; margin-top:auto">
-              Start ${p.name} Enquiry &rarr;
-            </a>
+            <div class="panel-footer-action">
+              <a href="./contact.html?interest=${encodeURIComponent(p.name)}" class="btn ${p.featured ? "btn-primary" : "btn-secondary"} btn-sm" style="width:100%">
+                Start ${p.name} Enquiry &rarr;
+              </a>
+            </div>
           </article>`
         )
         .join("");

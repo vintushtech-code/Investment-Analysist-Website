@@ -1,47 +1,61 @@
-/* Flat Matte Architectural Tokens - Single Canvas, Zero Gradients, Zero Glow */
+/* Unified Matte Design Tokens - Content-First, Single Canvas, Zero Glow */
 :root {
   --bg-primary: #f6f5f2;
-  --text-primary: #1a1b1f;
-  --text-secondary: #4a4d55;
-  --text-muted: #5f636c;
+  --text-primary: #17181c;
+  --text-secondary: #484c55;
+  --text-muted: #5d626d;
 
-  --border-subtle: #d8d7d2;
-  --border-strong: #9f9e98;
+  --border-subtle: #dcdbd5;
+  --border-strong: #969690;
 
-  --btn-solid-bg: #1a1b1f;
-  --btn-solid-bg-hover: #30333b;
+  --btn-solid-bg: #17181c;
+  --btn-solid-bg-hover: #2d3038;
   --btn-solid-text: #f6f5f2;
 
-  --strip-bg: #1a1b1f;
+  --strip-bg: #17181c;
   --strip-text: #f6f5f2;
-  --strip-muted: #b8bac2;
-  --strip-border: #363942;
-  --strip-progress: #b8bac2;
+  --strip-muted: #b5b8c0;
+  --strip-border: #33363f;
+  --strip-progress: #b5b8c0;
+
+  --shadow-xs: 0 1px 2px rgba(23, 24, 28, 0.04);
+  --shadow-sm: 0 2px 6px rgba(23, 24, 28, 0.045), 0 1px 2px rgba(23, 24, 28, 0.03);
 
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-scale: 1;
-  --radius-sm: 3px;
-  --radius-md: 4px;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 2.5rem;
+  --space-6: 3.5rem;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
 }
 
 [data-theme="dark"] {
   --bg-primary: #121316;
-  --text-primary: #e6e5e0;
-  --text-secondary: #a8abb3;
-  --text-muted: #8c9099;
+  --text-primary: #e8e7e3;
+  --text-secondary: #a8acb4;
+  --text-muted: #8b909a;
 
-  --border-subtle: #2b2e35;
-  --border-strong: #5c606b;
+  --border-subtle: #2a2d34;
+  --border-strong: #5b606b;
 
-  --btn-solid-bg: #e6e5e0;
-  --btn-solid-bg-hover: #cfcec8;
+  --btn-solid-bg: #e8e7e3;
+  --btn-solid-bg-hover: #d1d0ca;
   --btn-solid-text: #121316;
 
-  --strip-bg: #e6e5e0;
+  --strip-bg: #e8e7e3;
   --strip-text: #121316;
-  --strip-muted: #464952;
+  --strip-muted: #464a53;
   --strip-border: #c5c4be;
-  --strip-progress: #464952;
+  --strip-progress: #464a53;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
 [data-font-size="sm"] {

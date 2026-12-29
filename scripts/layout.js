@@ -54,7 +54,7 @@ export function initLayout(activePage) {
                 title="Built by vintushtech"
                 aria-label="Visit vintushtech (opens in new tab)"
               >
-                <img src="${vt.logoUrl}" alt="vintushtech logo" width="30" height="30" class="brand-logo-img" />
+                <img src="${vt.logoUrl}" alt="vintushtech logo" width="28" height="28" class="brand-logo-img" />
               </a>
               <a href="/index.html" class="brand-name">${brand.name}</a>
             </div>
@@ -148,7 +148,7 @@ export function initLayout(activePage) {
                   title="Built by vintushtech"
                   aria-label="Visit vintushtech (opens in new tab)"
                 >
-                  <img src="${vt.logoUrl}" alt="vintushtech logo" width="30" height="30" class="brand-logo-img" />
+                  <img src="${vt.logoUrl}" alt="vintushtech logo" width="28" height="28" class="brand-logo-img" />
                 </a>
                 <span class="brand-name" style="white-space:normal">${brand.name}</span>
               </div>
